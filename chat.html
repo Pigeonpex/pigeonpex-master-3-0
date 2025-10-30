@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Pigeonpex master — фанчат 3.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { background:#0f1225; color:#f2f2f7; font-family:sans-serif; margin:0; }
+    header { text-align:center; padding:24px; }
+    img.avatar { width:100px; border-radius:50%; }
+    h1 { margin:12px 0 4px; font-size:24px; }
+    .status { color:#7cf0c8; font-size:14px; }
+    #chat { max-width:600px; margin:16px auto; background:#171a35; padding:12px; border-radius:12px; min-height:300px; overflow-y:auto; }
+    .message { margin:8px 0; padding:8px 12px; border-radius:8px; max-width:80%; word-wrap:break-word; }
+    .user { background:#7cf0c8; color:#000; text-align:right; margin-left:auto; }
+    .bot { background:#2a2e4d; color:#f2f2f7; text-align:left; margin-right:auto; }
+    input, button { padding:10px; font-size:16px; margin-top:8px; width:100%; border-radius:8px; border:none; }
+    button { background:#7cf0c8; color:#000; cursor:pointer; margin-bottom:8px; }
+    .controls { max-width:600px; margin:0 auto; padding:0 16px; }
+    .quick-buttons button { width:32%; margin-right:2%; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.ibb.co/QFwWGb7k/pigeonpex.png" alt="Pigeonpex Master" class="avatar">
+    <h1>Pigeonpex master</h1>
+    <div class="status">🟢 Онлайн — качает мемы и мудрость</div>
+  </header>
+
+  <div id="chat">
+    <div class="message bot">🕊️ Я — Pigeonpex master. Не перепутай с обычным голубем. Спрашивай или нажми кнопку ниже.</div>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="userInput" placeholder="Напиши сообщение...">
+    <button onclick="sendMessage()">Спросить</button>
+    <div class="quick-buttons">
+      <button onclick="quickReply('🕊️ Совет дня: не клюй то, что не проверил. Даже если это хлеб.')">🕊️ Совет дня</button>
+      <button onclick="quickReply('📱 iGoon знает, когда лайк — настоящий. Я сверяю по табличке.')">📱 iGoon факт</button>
+      <button onclick="quickReply('🐾 Marquis сказал: «Молоко — это уважение». Я с ним согласен.')">🐾 Marquis мудрость</button>
+      <button onclick="vote()">🗳️ Голосование</button>
+    </div>
+    <button onclick="clearChat()">🧹 Очистить чат</button>
+  </div>
+
+  <script>
+    let messageCount = 0;
+    let votes = { голубь: 0, утка: 0, кот: 0 };
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chat = document.getElementById("chat");
+      const userMsg = input.value.trim();
+      if (!userMsg) return;
+
+      messageCount++;
+      chat.innerHTML += `<div class="message user">${userMsg}</div>`;
+
+      let reply = "🕊️ Я голубь, но не простой. Я — pigeonpex master. Спроси что-нибудь по делу.";
+
+      const msg = userMsg.toLowerCase();
+      if (msg.includes("привет")) reply = "Ты в фанчате с pigeonpex master. Не перепутай с обычным голубем.";
+      else if (msg.includes("кто ты")) reply = "Я — pigeonpex master. У меня iGoon и табличка. Я качаю мемы и мудрость.";
+      else if (msg.includes("маркиз")) reply = "Marquis? Уважение. Этот кот знает толк в уличной жизни. Я бы с ним пил молоко.";
+      else if (msg.includes("тикток")) reply = "TikTok — моя арена. Там я качаю pigeonpex и мемы на максимум.";
+      else if (msg.includes("мем")) reply = "Мем — это боевое искусство. Я — pigeonpex master.";
+      else if (msg.includes("табличка")) reply = "Моя табличка — это сигнал. Кто понял — тот в GOONDUCKLAND.";
+      else if (msg.includes("повязка")) reply = "Красная повязка? Это голубь из легенды. Но я — мастер pigeonpex.";
+      else if (msg.includes("goonduckland")) reply = "Это мой район. Утка — хаос, кот — мудрость, я — связь между мирами.";
+      else if (msg.includes("игун") || msg.includes("igoon")) reply = "iGoon — мой гаджет. Он знает, когда лайк — настоящий.";
+      else if (msg.includes("утка")) reply = "🦆 Я — утка. Я не объясняю. Я действую.";
+      else reply += ` Ты уже спросил ${messageCount} раз. Уважение.`;
+
+      chat.innerHTML += `<div class="message bot">${reply}</div>`;
+      input.value = "";
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function quickReply(text) {
+      const chat = document.getElementById("chat");
+      chat.innerHTML += `<div class="message bot">${text}</div>`;
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function clearChat() {
+      const chat = document.getElementById("chat");
+      messageCount = 0;
+      chat.innerHTML = `<div class="message bot">🕊️ Я — Pigeonpex master. Не перепутай с обычным голубем. Спрашивай или нажми кнопку ниже.</div>`;
+    }
+
+    function vote() {
+      const choice = prompt("Кто круче? Напиши: голубь, утка или кот").toLowerCase();
+      if (votes.hasOwnProperty(choice)) {
+        votes[choice]++;
+        const chat = document.getElementById("chat");
+        chat.innerHTML += `<div class="message bot">🗳️ Голос принят: ${choice}. Текущий счёт — 🕊️ голубь: ${votes.голубь}, 🦆 утка: ${votes.утка}, 🐾 кот: ${votes.кот}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+      } else {
+        alert("Нужно выбрать: голубь, утка или кот.");
+      }
+    }
+  </script>
+</body>
+</html>
